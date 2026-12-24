@@ -1,0 +1,23 @@
+id,question,result,sql
+1,"Delivered orders, all 16 weeks","[{""delivered"": 316981}]",SELECT COUNT(*) AS delivered FROM orders
+2,Net GMV by city (INR),"[{""rank"": 1, ""city"": ""Bengaluru"", ""net_gmv"": 32123771.74}, {""rank"": 2, ""city"": ""Mumbai"", ""net_gmv"": 29164027.49}, {""rank"": 3, ""city"": ""Gurugram"", ""net_gmv"": 17017372.66}, {""rank"": 4, ""city"": ""Hyderabad"", ""net_gmv"": 16815852.52}]","SELECT RANK() OVER (ORDER BY SUM(gmv-refund) DESC) AS rank, city,
+ ROUND(SUM(gmv-refund),2) AS net_gmv FROM post GROUP BY city ORDER BY rank"
+3,Night share (%),"[{""night_pct"": 16.8904}]","SELECT ROUND(100.0*AVG(band='Night'),4) AS night_pct FROM post"
+4,AOV (INR),"[{""band"": ""Day"", ""aov"": 575.3}, {""band"": ""Night"", ""aov"": 475.08}]","SELECT band, ROUND(AVG(gmv),2) AS aov FROM post GROUP BY band"
+5,On-time deliveries (%),"[{""band"": ""Day"", ""ontime_pct"": 66.584}, {""band"": ""Night"", ""ontime_pct"": 80.3122}]","SELECT band, ROUND(100.0*AVG(ontime),4) AS ontime_pct FROM post GROUP BY band"
+6,Contribution per order (INR),"[{""band"": ""Day"", ""cm_per_order"": 97.17}, {""band"": ""Night"", ""cm_per_order"": -21.52}]","SELECT band, ROUND(SUM(cm)/SUM(n),2) AS cm_per_order FROM ledger GROUP BY band"
+7,Lowest night contribution per order (INR),"[{""city"": ""Hyderabad"", ""cm_per_order"": -52.14}]","SELECT city, ROUND(SUM(cm)/SUM(n),2) AS cm_per_order
+ FROM ledger WHERE band='Night' GROUP BY city ORDER BY SUM(cm)/SUM(n) LIMIT 1"
+8,Repeat night customers (%),"[{""repeat_pct"": 85.7159}]","SELECT ROUND(100.0*AVG(n>=2),4) AS repeat_pct FROM
+ (SELECT customer_id, COUNT(*) AS n FROM post WHERE band='Night' GROUP BY customer_id)"
+9,Refunded share of GMV (%),"[{""band"": ""Day"", ""refund_pct"": 1.8104}, {""band"": ""Night"", ""refund_pct"": 2.7188}]","SELECT band, ROUND(100.0*SUM(refund)/SUM(gmv),4) AS refund_pct FROM post GROUP BY band"
+10,Duplicate rows removed,"[{""duplicates"": 3702}]",SELECT COUNT(*)-COUNT(DISTINCT order_id) AS duplicates FROM raw
+11,Raw UTC rows,"[{""utc_rows"": 102224}]",SELECT COUNT(*) AS utc_rows FROM raw WHERE created_at LIKE '%Z'
+12,Night orders per assigned user and relative lift (%),"[{""control"": 0.650129, ""free_delivery"": 0.746706, ""lift_pct"": 14.855}]","WITH rates AS (
+ SELECT a.experiment_group, 1.0*COUNT(p.order_id)/COUNT(DISTINCT a.customer_id) AS rate
+ FROM assignment a LEFT JOIN post p ON a.customer_id=p.customer_id AND p.band='Night'
+ GROUP BY a.experiment_group), pivoted AS (
+ SELECT MAX(CASE WHEN experiment_group='control' THEN rate END) AS control,
+ MAX(CASE WHEN experiment_group='free_delivery' THEN rate END) AS free_delivery FROM rates)
+ SELECT ROUND(control,6) AS control, ROUND(free_delivery,6) AS free_delivery,
+ ROUND(100*(free_delivery/control-1),4) AS lift_pct FROM pivoted"

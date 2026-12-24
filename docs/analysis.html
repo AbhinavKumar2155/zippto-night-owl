@@ -1,0 +1,669 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Analytical report | Zippto</title><link rel="stylesheet" href="style.css">
+<style>article{max-width:960px;margin:auto;padding:24px}article h1{font-size:3rem}article h2{margin:2rem 0 .5rem}
+pre{white-space:pre-wrap;background:#edf1e9;padding:12px;font-size:.85rem}.scroll{overflow:auto}
+@media print{header,nav{display:none}article{padding:0}article h1{font-size:25pt}article h2{margin:10pt 0 3pt}}</style>
+<header><div class="wrap top">ZIP P TO &nbsp; / &nbsp; Finance analytics<a href="index.html">Dashboard ↗</a></div></header>
+<article><p class="eyebrow">ANALYTICAL REPORT · V1.1</p><h1>Night delivery after eight weeks</h1>
+<p>Across four cities, late-night delivery generated demand and lost contribution. The randomized fee waiver increased order frequency and reduced contribution per assigned customer. <a href="report.html">Read the decision memo.</a></p>
+<h2>Cleaning ledger</h2><p>Counts refer to the grain in each row. Timestamp and city repairs overlap. After normalization, duplicate ID payloads agree on city, instant, customer, store and monetary fields. Retain observed positive order values, including the ₹1 minimum. Empty promo codes carry no information about the amount discounted.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>issue</th>
+      <th>before</th>
+      <th>after</th>
+      <th>action</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Raw event rows</td>
+      <td>340249</td>
+      <td>340249</td>
+      <td>Keep an immutable source file.</td>
+    </tr>
+    <tr>
+      <td>UTC timestamps</td>
+      <td>102224</td>
+      <td>0</td>
+      <td>Convert Z to IST (+330 minutes); preserve local app timestamps.</td>
+    </tr>
+    <tr>
+      <td>UTC rows changing night/day label</td>
+      <td>17710</td>
+      <td>0</td>
+      <td>Classify after normalization.</td>
+    </tr>
+    <tr>
+      <td>Noncanonical city strings</td>
+      <td>102359</td>
+      <td>0</td>
+      <td>Map spelling/case aliases; check against store city.</td>
+    </tr>
+    <tr>
+      <td>Duplicate event IDs</td>
+      <td>3702</td>
+      <td>0</td>
+      <td>Normalize first; equivalent event payloads collapse to 336,547 events.</td>
+    </tr>
+    <tr>
+      <td>Test events after deduplication</td>
+      <td>900</td>
+      <td>0</td>
+      <td>Exclude flagged events; 335,647 production events remain.</td>
+    </tr>
+    <tr>
+      <td>Cancelled production events</td>
+      <td>8661</td>
+      <td>0</td>
+      <td>Exclude from delivered orders.</td>
+    </tr>
+    <tr>
+      <td>Production refund events</td>
+      <td>10005</td>
+      <td>0</td>
+      <td>Strip -R and attach the positive refund amount to its original delivery.</td>
+    </tr>
+    <tr>
+      <td>Missing elapsed minutes (raw)</td>
+      <td>18921</td>
+      <td>0</td>
+      <td>Cancelled/refund events lack elapsed time; every retained delivery has a value.</td>
+    </tr>
+    <tr>
+      <td>Blank promo codes (raw)</td>
+      <td>280899</td>
+      <td>259991</td>
+      <td>Optional field; use monetary discount as supplied.</td>
+    </tr>
+    <tr>
+      <td>Delivered orders</td>
+      <td>340249</td>
+      <td>316981</td>
+      <td>After all filters; one row per order.</td>
+    </tr>
+    <tr>
+      <td>Zero-order enabled store-nights</td>
+      <td>0</td>
+      <td>0</td>
+      <td>Retain the full overnight cost in the ledger.</td>
+    </tr>
+  </tbody>
+</table></div><h2>Unit economics by city and hour band</h2><p>INR throughout. Revenue = 0.22 × (GMV − discount) + delivery fee, per the supplied cost sheet. Refunds reduce net GMV and enter the refund rate. The sheet’s revenue formula uses original GMV. CM = revenue − hourly rider cost − packaging − fixed store cost. Each of 16 enabled stores incurs ₹2,300 on each of 56 nights. Allocate each active store-night equally across its orders. A vacant night retains its full cost with zero orders in the denominator. The calendar reconciles to ₹20,60,800.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>city</th>
+      <th>band</th>
+      <th>n</th>
+      <th>gmv</th>
+      <th>refund</th>
+      <th>discount</th>
+      <th>delivery_fee</th>
+      <th>revenue</th>
+      <th>rider</th>
+      <th>pack</th>
+      <th>store_cost</th>
+      <th>cm</th>
+      <th>cm_per_order</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Bengaluru</td>
+      <td>Day</td>
+      <td>48679</td>
+      <td>2.7962e+07</td>
+      <td>5.1135e+05</td>
+      <td>5.6955e+05</td>
+      <td>7.3018e+05</td>
+      <td>6.7566e+06</td>
+      <td>1.6947e+06</td>
+      <td>3.4075e+05</td>
+      <td>0</td>
+      <td>4.7211e+06</td>
+      <td>96.984</td>
+    </tr>
+    <tr>
+      <td>Bengaluru</td>
+      <td>Night</td>
+      <td>10070</td>
+      <td>4.8066e+06</td>
+      <td>1.3381e+05</td>
+      <td>1.0817e+05</td>
+      <td>1.1828e+05</td>
+      <td>1.1519e+06</td>
+      <td>5.8406e+05</td>
+      <td>70490</td>
+      <td>5.152e+05</td>
+      <td>-17816</td>
+      <td>-1.7692</td>
+    </tr>
+    <tr>
+      <td>Gurugram</td>
+      <td>Day</td>
+      <td>25770</td>
+      <td>1.4882e+07</td>
+      <td>2.6683e+05</td>
+      <td>3.0609e+05</td>
+      <td>3.8655e+05</td>
+      <td>3.5933e+06</td>
+      <td>8.9707e+05</td>
+      <td>1.8039e+05</td>
+      <td>0</td>
+      <td>2.5158e+06</td>
+      <td>97.625</td>
+    </tr>
+    <tr>
+      <td>Gurugram</td>
+      <td>Night</td>
+      <td>5239</td>
+      <td>2.4696e+06</td>
+      <td>67463</td>
+      <td>57209</td>
+      <td>59625</td>
+      <td>5.9036e+05</td>
+      <td>3.0386e+05</td>
+      <td>36673</td>
+      <td>5.152e+05</td>
+      <td>-2.6538e+05</td>
+      <td>-50.655</td>
+    </tr>
+    <tr>
+      <td>Hyderabad</td>
+      <td>Day</td>
+      <td>25581</td>
+      <td>1.4713e+07</td>
+      <td>2.5897e+05</td>
+      <td>3.0187e+05</td>
+      <td>3.8372e+05</td>
+      <td>3.5541e+06</td>
+      <td>8.902e+05</td>
+      <td>1.7907e+05</td>
+      <td>0</td>
+      <td>2.4848e+06</td>
+      <td>97.136</td>
+    </tr>
+    <tr>
+      <td>Hyderabad</td>
+      <td>Night</td>
+      <td>5061</td>
+      <td>2.4202e+06</td>
+      <td>58201</td>
+      <td>56052</td>
+      <td>60150</td>
+      <td>5.8027e+05</td>
+      <td>2.9354e+05</td>
+      <td>35427</td>
+      <td>5.152e+05</td>
+      <td>-2.639e+05</td>
+      <td>-52.143</td>
+    </tr>
+    <tr>
+      <td>Mumbai</td>
+      <td>Day</td>
+      <td>44353</td>
+      <td>2.5507e+07</td>
+      <td>4.6663e+05</td>
+      <td>5.1559e+05</td>
+      <td>6.653e+05</td>
+      <td>6.1633e+06</td>
+      <td>1.5443e+06</td>
+      <td>3.1047e+05</td>
+      <td>0</td>
+      <td>4.3086e+06</td>
+      <td>97.143</td>
+    </tr>
+    <tr>
+      <td>Mumbai</td>
+      <td>Night</td>
+      <td>8973</td>
+      <td>4.2437e+06</td>
+      <td>1.1953e+05</td>
+      <td>96642</td>
+      <td>1.0168e+05</td>
+      <td>1.014e+06</td>
+      <td>5.2043e+05</td>
+      <td>62811</td>
+      <td>5.152e+05</td>
+      <td>-84422</td>
+      <td>-9.4084</td>
+    </tr>
+  </tbody>
+</table></div><h2>Fee-waiver experiment</h2><p>All 42,000 assigned customers enter the analysis, including zero-order customers. Control has 20,902 and free delivery has 21,098. Under a 50:50 split, the two-sided normal sample-ratio test gives p≈0.34. Prelaunch order rates and city composition are similar across arms.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>control</th>
+      <th>free_delivery</th>
+      <th>difference</th>
+      <th>low95</th>
+      <th>high95</th>
+      <th>p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Prelaunch deliveries per assigned user</td>
+      <td>3.4141</td>
+      <td>3.4076</td>
+      <td>-0.0065489</td>
+      <td>-0.064828</td>
+      <td>0.051731</td>
+      <td>0.82568</td>
+    </tr>
+    <tr>
+      <td>Bengaluru share</td>
+      <td>0.34059</td>
+      <td>0.34387</td>
+      <td>0.003282</td>
+      <td>-0.0057934</td>
+      <td>0.012357</td>
+      <td>0.47844</td>
+    </tr>
+    <tr>
+      <td>Gurugram share</td>
+      <td>0.18171</td>
+      <td>0.17675</td>
+      <td>-0.0049585</td>
+      <td>-0.012295</td>
+      <td>0.002378</td>
+      <td>0.18527</td>
+    </tr>
+    <tr>
+      <td>Hyderabad share</td>
+      <td>0.1785</td>
+      <td>0.17665</td>
+      <td>-0.0018478</td>
+      <td>-0.0091579</td>
+      <td>0.0054622</td>
+      <td>0.62028</td>
+    </tr>
+    <tr>
+      <td>Mumbai share</td>
+      <td>0.29921</td>
+      <td>0.30273</td>
+      <td>0.0035243</td>
+      <td>-0.0052493</td>
+      <td>0.012298</td>
+      <td>0.4311</td>
+    </tr>
+  </tbody>
+</table></div><p>Differences are free delivery minus control. Conversion means at least one delivered night order. Frequency is night orders per assigned user. AOV is total night GMV divided by night orders. The ratio comparisons use customer-level delta-method standard errors, with independent arms and approximate two-sided 95% normal intervals. AOV and orders per converter can reflect which customers order. Secondary comparisons are exploratory with nominal p-values.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>control</th>
+      <th>free_delivery</th>
+      <th>difference</th>
+      <th>low95</th>
+      <th>high95</th>
+      <th>p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Night conversion (fraction)</td>
+      <td>0.21175</td>
+      <td>0.21528</td>
+      <td>0.003531</td>
+      <td>-0.0043074</td>
+      <td>0.011369</td>
+      <td>0.37727</td>
+    </tr>
+    <tr>
+      <td>Night orders per assigned user</td>
+      <td>0.65013</td>
+      <td>0.74671</td>
+      <td>0.096577</td>
+      <td>0.06696</td>
+      <td>0.12619</td>
+      <td>1.6436e-10</td>
+    </tr>
+    <tr>
+      <td>Night orders per converter</td>
+      <td>3.0703</td>
+      <td>3.4685</td>
+      <td>0.39825</td>
+      <td>0.32915</td>
+      <td>0.46735</td>
+      <td>1.3587e-29</td>
+    </tr>
+    <tr>
+      <td>Night AOV (INR)</td>
+      <td>474.54</td>
+      <td>475.54</td>
+      <td>0.99322</td>
+      <td>-4.2066</td>
+      <td>6.193</td>
+      <td>0.70812</td>
+    </tr>
+    <tr>
+      <td>Allocated night CM per assigned user (INR)</td>
+      <td>-5.4058</td>
+      <td>-24.577</td>
+      <td>-19.171</td>
+      <td>-20.5</td>
+      <td>-17.842</td>
+      <td>6.9213e-176</td>
+    </tr>
+    <tr>
+      <td>Night variable contribution per user (INR)</td>
+      <td>40.298</td>
+      <td>27.821</td>
+      <td>-12.477</td>
+      <td>-14.155</td>
+      <td>-10.799</td>
+      <td>4.1139e-48</td>
+    </tr>
+    <tr>
+      <td>Late minus early change in weekly frequency</td>
+      <td>0.0013276</td>
+      <td>-0.010593</td>
+      <td>-0.011921</td>
+      <td>-0.015926</td>
+      <td>-0.0079157</td>
+      <td>5.4284e-09</td>
+    </tr>
+  </tbody>
+</table></div><p>Allocated margin conditions on the observed shared store-night costs. Changes in arm demand redistribute the fixed cost. Variable contribution per assigned user gives the fee effect before that allocation. Results assume assignment integrity and limited spillover through shared store capacity.</p><h2>Novelty over time</h2><p>Weekly entries are night orders per assigned customer. The late-versus-early comparison uses each user's average weekly frequency in weeks 5–8 minus weeks 1–4 before comparing arms. The treatment gap shrank 0.0119 orders per user per week (95% CI −0.0159 to −0.0079). This pattern is consistent with novelty decay. The data end after week 8.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>metric</th>
+      <th>control</th>
+      <th>free_delivery</th>
+      <th>difference</th>
+      <th>low95</th>
+      <th>high95</th>
+      <th>p</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>0.07937</td>
+      <td>0.1084</td>
+      <td>0.029029</td>
+      <td>0.022236</td>
+      <td>0.035821</td>
+      <td>5.4364e-17</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>0.078892</td>
+      <td>0.10034</td>
+      <td>0.021449</td>
+      <td>0.014909</td>
+      <td>0.02799</td>
+      <td>1.2929e-10</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>0.085111</td>
+      <td>0.095364</td>
+      <td>0.010253</td>
+      <td>0.0036519</td>
+      <td>0.016854</td>
+      <td>0.002332</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>0.079035</td>
+      <td>0.090435</td>
+      <td>0.0114</td>
+      <td>0.005114</td>
+      <td>0.017685</td>
+      <td>0.00037843</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>0.080136</td>
+      <td>0.088302</td>
+      <td>0.0081663</td>
+      <td>0.0018536</td>
+      <td>0.014479</td>
+      <td>0.011229</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td>0.081475</td>
+      <td>0.091667</td>
+      <td>0.010192</td>
+      <td>0.0038112</td>
+      <td>0.016573</td>
+      <td>0.001744</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td>0.081858</td>
+      <td>0.08797</td>
+      <td>0.0061122</td>
+      <td>-0.00030559</td>
+      <td>0.01253</td>
+      <td>0.061947</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td>0.08425</td>
+      <td>0.084226</td>
+      <td>-2.4318e-05</td>
+      <td>-0.0063167</td>
+      <td>0.006268</td>
+      <td>0.99396</td>
+    </tr>
+  </tbody>
+</table></div><h2>Daytime demand and forecast</h2><p>Night buyers placed 3.439 daytime orders per customer during launch versus 3.437 for other assigned customers. The cohorts are selected by observed behavior, so this comparison cannot establish incremental daytime demand.</p><div class="scroll"><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>converted</th>
+      <th>users</th>
+      <th>pre_orders</th>
+      <th>post_day</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0</td>
+      <td>33032</td>
+      <td>3.3991</td>
+      <td>3.4373</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>8968</td>
+      <td>3.4539</td>
+      <td>3.4391</td>
+    </tr>
+  </tbody>
+</table></div><p>Four rolling one-week holdouts (weeks 5–8) compare a last-week forecast with a trailing four-week mean. Mean absolute errors were 55 and 89 orders. The last-week model projects 3,538 overnight orders in each of weeks 9–12 under continued trial conditions. Four validation errors provide limited evidence for a four-week horizon, especially if fees or hours change.</p><h2>AI judgment and verification</h2><p>AI drafted the transformation, SQL, and inference code. Its first alias lookup missed trailing whitespace. The duplicate-payload assertion failed. Trimming before alias mapping made equivalent event rows agree; the store dimension independently confirms the final city for every delivery. Raw exact duplicates account for only 1,133 rows, versus 3,702 repeated event IDs. Store-calendar cost and customer-level denominators have separate reconciliation checks.</p>
+<h2>Business answers and executable SQL</h2><p>The local SQLite database contains raw events, cleaned orders, the launch view, assignment and the cost ledger. Day starts at 04:00 IST. Each result below comes from the accompanying SELECT statement.</p><h3>1. Delivered orders, all 16 weeks</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>delivered</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>316981</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT COUNT(*) AS delivered FROM orders</pre><h3>2. Net GMV by city (INR)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>rank</th>
+      <th>city</th>
+      <th>net_gmv</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Bengaluru</td>
+      <td>32123771.74</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Mumbai</td>
+      <td>29164027.49</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Gurugram</td>
+      <td>17017372.66</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>Hyderabad</td>
+      <td>16815852.52</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT RANK() OVER (ORDER BY SUM(gmv-refund) DESC) AS rank, city,
+ ROUND(SUM(gmv-refund),2) AS net_gmv FROM post GROUP BY city ORDER BY rank</pre><h3>3. Night share (%)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>night_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>16.8904</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT ROUND(100.0*AVG(band=&#x27;Night&#x27;),4) AS night_pct FROM post</pre><h3>4. AOV (INR)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>band</th>
+      <th>aov</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Day</td>
+      <td>575.30</td>
+    </tr>
+    <tr>
+      <td>Night</td>
+      <td>475.08</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT band, ROUND(AVG(gmv),2) AS aov FROM post GROUP BY band</pre><h3>5. On-time deliveries (%)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>band</th>
+      <th>ontime_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Day</td>
+      <td>66.5840</td>
+    </tr>
+    <tr>
+      <td>Night</td>
+      <td>80.3122</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT band, ROUND(100.0*AVG(ontime),4) AS ontime_pct FROM post GROUP BY band</pre><h3>6. Contribution per order (INR)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>band</th>
+      <th>cm_per_order</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Day</td>
+      <td>97.17</td>
+    </tr>
+    <tr>
+      <td>Night</td>
+      <td>-21.52</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT band, ROUND(SUM(cm)/SUM(n),2) AS cm_per_order FROM ledger GROUP BY band</pre><h3>7. Lowest night contribution per order (INR)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>city</th>
+      <th>cm_per_order</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hyderabad</td>
+      <td>-52.14</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT city, ROUND(SUM(cm)/SUM(n),2) AS cm_per_order
+ FROM ledger WHERE band=&#x27;Night&#x27; GROUP BY city ORDER BY SUM(cm)/SUM(n) LIMIT 1</pre><h3>8. Repeat night customers (%)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>repeat_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>85.7159</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT ROUND(100.0*AVG(n&gt;=2),4) AS repeat_pct FROM
+ (SELECT customer_id, COUNT(*) AS n FROM post WHERE band=&#x27;Night&#x27; GROUP BY customer_id)</pre><h3>9. Refunded share of GMV (%)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>band</th>
+      <th>refund_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Day</td>
+      <td>1.8104</td>
+    </tr>
+    <tr>
+      <td>Night</td>
+      <td>2.7188</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT band, ROUND(100.0*SUM(refund)/SUM(gmv),4) AS refund_pct FROM post GROUP BY band</pre><h3>10. Duplicate rows removed</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>duplicates</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>3702</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT COUNT(*)-COUNT(DISTINCT order_id) AS duplicates FROM raw</pre><h3>11. Raw UTC rows</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>utc_rows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>102224</td>
+    </tr>
+  </tbody>
+</table><pre>SELECT COUNT(*) AS utc_rows FROM raw WHERE created_at LIKE &#x27;%Z&#x27;</pre><h3>12. Night orders per assigned user and relative lift (%)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>control</th>
+      <th>free_delivery</th>
+      <th>lift_pct</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>0.650129</td>
+      <td>0.746706</td>
+      <td>14.855</td>
+    </tr>
+  </tbody>
+</table><pre>WITH rates AS (
+ SELECT a.experiment_group, 1.0*COUNT(p.order_id)/COUNT(DISTINCT a.customer_id) AS rate
+ FROM assignment a LEFT JOIN post p ON a.customer_id=p.customer_id AND p.band=&#x27;Night&#x27;
+ GROUP BY a.experiment_group), pivoted AS (
+ SELECT MAX(CASE WHEN experiment_group=&#x27;control&#x27; THEN rate END) AS control,
+ MAX(CASE WHEN experiment_group=&#x27;free_delivery&#x27; THEN rate END) AS free_delivery FROM rates)
+ SELECT ROUND(control,6) AS control, ROUND(free_delivery,6) AS free_delivery,
+ ROUND(100*(free_delivery/control-1),4) AS lift_pct FROM pivoted</pre></article></html>
