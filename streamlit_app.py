@@ -17,7 +17,7 @@ def load():
 
 
 df=load()
-st.caption("ZIP PTO   /   FINANCE ANALYTICS")
+st.caption("ZIPPTO   /   FINANCE ANALYTICS")
 st.title("Night Owl economics")
 st.write("Delivered orders · 28 September to 22 November 2026 · INR")
 filters={}
@@ -49,14 +49,19 @@ else:
     for offset in [0,3]:
         for col,(name,value) in zip(st.columns(3),metrics[offset:offset+3]):
             col.metric(name,value)
-    weekly=select({k:v for k,v in filters.items() if k!="Week"})
+    weekly=select({k:v for k,v in filters.items() if k!="Week"}).copy()
     weekly=weekly[weekly.Week!="*"] if filters["Week"]=="*" else weekly[weekly.Week==filters["Week"]]
-    st.subheader("Weekly deliveries")
-    st.bar_chart(weekly.set_index("Week").Orders)
+    st.subheader("Weekly trend")
+    metric=st.radio("Trend metric",["Orders","Contribution / order","On-time %"],horizontal=True)
+    weekly["Contribution / order"]=weekly.Contribution.div(weekly.Orders.where(weekly.Orders.gt(0)))
+    weekly["On-time %"]=100*weekly["On time"].div(weekly.Orders.where(weekly.Orders.gt(0)))
+    st.bar_chart(weekly.set_index("Week")[metric])
     detail="City" if filters["City"]=="*" else "Store"
     drill=select({k:v for k,v in filters.items() if k!=detail})
     drill=drill[drill[detail]!="*"] if filters[detail]=="*" else drill[drill[detail]==filters[detail]]
     st.subheader(detail+" contribution")
-    st.dataframe(drill[[detail,"Orders","GMV","Contribution"]],hide_index=True)
+    drill=drill.assign(cm_per_order=drill.Contribution.div(drill.Orders.where(drill.Orders.gt(0))))
+    st.dataframe(drill.sort_values("cm_per_order")[[detail,"Orders","GMV","Contribution","cm_per_order"]],
+                 column_config={"cm_per_order":st.column_config.NumberColumn("Contribution / order",format="₹%.2f")},hide_index=True)
     st.download_button("Export selection",selection.to_csv(index=False),"night-owl-selection.csv","text/csv")
 st.caption("Night covers 00:00–03:59 IST. Repeat buyers placed two or more orders within the selected scope.")

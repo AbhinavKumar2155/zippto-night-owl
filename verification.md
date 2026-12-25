@@ -29,4 +29,8 @@ The city normalizer initially left padded lowercase names unresolved. After stri
 
 ## Scope of verification
 
+The independent source audit in `tests/source_check.py` recomputed the results without importing the production pipeline. It retained the last duplicate, used named-timezone conversion, and assigned cities from the store dimension. All 12 answers matched at the published precision. All 2,349 aggregate rows matched across order count, GMV, contribution, on-time count, distinct buyers and repeat buyers. An independent sample-covariance calculation reproduced the seven randomized contrasts, confidence intervals and p-values.
+
+Dashboard version 2 passed Chromium checks on shift comparison, trend metric selection, week selection and release, city ranking, drill-down, return navigation, filter reset, empty results, mobile overflow and CSV export. The live dashboard uses ChatGPT Sites. Streamlit passed local application tests. No Power BI artifact or Power BI Service deployment is included.
+
 The database is rebuilt locally from the original challenge archive. The idle-night test perturbs a temporary copy of the actual data and preserves the original. The report and published cube use only the unmodified challenge data. QA covers the documented browser workflows and viewport widths. High-concurrency serving, a screen-reader audit, and performance of a production-scale Streamlit deployment were outside these checks.

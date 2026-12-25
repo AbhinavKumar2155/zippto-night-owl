@@ -1,0 +1,21 @@
+body{background:#f3f6f8;color:#142c34}
+header{background:#113438}.top{min-height:58px}.top nav{display:flex;gap:22px}.top a{text-decoration:none;font-size:.9rem}
+h1{font-family:Georgia,serif;font-size:clamp(2.4rem,5vw,4rem)}.eyebrow{color:#345b63}
+.controlhead,.charthead{display:flex;justify-content:space-between;align-items:center;gap:12px}.controlhead{margin:24px 0 0}
+#shifts{display:inline-flex;flex-wrap:wrap;gap:2px;background:#dbe6e6;padding:4px;border-radius:8px}
+#shifts button{background:transparent;border:0;border-radius:5px;padding:6px 14px;color:#23414a}
+#shifts button[aria-pressed=true]{color:white;background:#18554f}button:enabled{cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #be720d;outline-offset:3px}
+.filters{border:0;background:white;margin-top:14px;padding:16px;border-radius:8px;box-shadow:0 1px 3px #142c3417}
+label,.kpi span,.note{font-size:.88rem}#kpis{border:0;border-radius:8px;overflow:hidden;background:#cedbde}
+.kpi{padding:15px 18px}.kpi small{display:block;font-size:.78rem;color:#485e68;margin-top:3px}
+.kpi:nth-child(4){background:#eef5f1}.kpi strong{font-size:clamp(1.3rem,3vw,2rem)}
+#status{font-size:.9rem;font-weight:650;margin:16px 0 8px}.panels{gap:16px;margin:18px 0}
+.panels>section{min-width:0;background:white;border:1px solid #d0dce0;padding:18px;border-radius:8px}
+.charthead h2{margin:0}.charthead select{width:auto;font-size:.85rem}
+.weekrow{display:grid;grid-template-columns:44px 1fr 76px;align-items:center;gap:8px;width:100%;border:1px solid transparent;background:none;color:#24474d;text-align:left;padding:4px;font-size:.85rem}
+.weekrow:hover,.weekrow[aria-pressed=true]{background:#e9f2ef;border-color:#9ebfb5;text-decoration:none}
+.track{height:10px;position:relative;background:#f0f4f4}.track i{display:block;position:absolute;height:100%;background:#237a6c}.track i.negative{background:#b85a40}.track b{position:absolute;top:-3px;height:16px;width:1px;background:#586d74}
+.weekrow span:last-child{text-align:right;font-variant-numeric:tabular-nums}.kpi strong,td{font-variant-numeric:tabular-nums}
+#back,#reset{font-size:.85rem;color:#234b50}td button{font-weight:650}.loss{color:#9e412e}
+@media(max-width:650px){.top nav{gap:9px}.top span{font-size:.75rem}.top a{font-size:.78rem}.charthead{flex-wrap:wrap}.kpi{padding:12px}.controlhead{flex-wrap:wrap}#shifts button{padding:6px 10px}.filters{padding:10px}.panels>section{padding:14px}}

@@ -6,7 +6,9 @@
 
 ## Explore
 
-Select **Night** in the hour-band filter. Select Hyderabad in the city table to see its stores. Choose a week and treatment group to inspect a narrower cohort. CSV export contains the selected dimensions, order count, total GMV, contribution, on-time count, and the buyer counts underlying repeat. Open `docs/offline.html` directly for an offline version. Keep the docs directory together.
+The public dashboard runs on ChatGPT Sites. The repository also contains a runnable Streamlit app. No Power BI report is included.
+
+The dashboard opens on **Night** with matching daytime values under each KPI. Select Hyderabad in the ranked city table to inspect its stores. Switch the weekly chart to contribution per order or on-time performance, then click a week to focus the KPIs and location table. Click that week again to release it. **Clear all filters** returns to all shifts and markets. CSV export includes the counts underlying the selected rates. Open `docs/offline.html` with the other docs files alongside it for offline use.
 
 ## Architecture
 
@@ -31,6 +33,7 @@ python -m pip install -r requirements.txt
 python analysis/build.py data --db analysis.sqlite
 python analysis/publish.py
 python tests/verify.py analysis.sqlite data
+python tests/source_check.py data
 python tests/streamlit_check.py
 python -m streamlit run streamlit_app.py
 ```
