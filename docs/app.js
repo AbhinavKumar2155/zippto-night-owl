@@ -79,6 +79,10 @@ async function start(){
         const caption=document.createElement("small");caption.textContent=other[3]+" · "+compared[i];card.append(caption);
       });
     }
+    const lead=document.querySelectorAll(".kpi")[3];
+    const verdict=document.createElement("em");
+    verdict.textContent=n?(cm<0?"Below break-even":cm>0?"Above break-even":"At break-even"):"No deliveries";
+    lead.append(verdict);
     const breakdown=i=>(values[i]==="*"?options(i):[values[i]]).map(v=>{
       const f=values.slice();f[i]=v;return [v,query(f)];
     });
@@ -96,7 +100,9 @@ async function start(){
       const tr=body.insertRow(),cell=tr.insertCell();
       if(values[i]===v)cell.textContent=v;
       else{const btn=document.createElement("button");btn.textContent=v;btn.onclick=()=>change(i,v);cell.append(btn)}
-      tr.insertCell().textContent=format(a[0]);tr.insertCell().textContent=a[0]?"₹"+format(division(a[2],a[0]),2):"—";
+      tr.insertCell().textContent=format(a[0]);
+      const amount=tr.insertCell();amount.textContent=a[0]?"₹"+format(division(a[2],a[0]),2):"—";
+      if(a[0])amount.className=a[2]<0?"loss":"positive";
     }
     document.querySelector("#detail").replaceChildren(table);
     const exp=document.querySelector("#export");exp.disabled=false;
