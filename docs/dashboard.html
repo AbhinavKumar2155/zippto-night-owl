@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Owl | Delivery economics</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"></head>
+<body><header><div class="wrap top"><span class="brand">Zippto<span class="division">Finance analytics</span></span>
+<nav><a href="index.html">Case study</a><a href="analysis.html">Analysis &amp; SQL</a><a href="report.html">CFO memo</a></nav></div></header>
+<main class="wrap"><div class="mast"><div><p class="eyebrow">POST-LAUNCH REVIEW</p>
+<h1>Night Owl economics</h1></div><p class="period"><strong>28 Sep – 22 Nov 2026</strong><span>8 launch weeks · IST</span></p></div>
+<div class="controlhead"><div id="shifts" role="group" aria-label="Quick shift selection"></div><button id="reset" type="button">Clear all filters</button></div>
+<section class="filters" aria-label="Dashboard filters" id="filters"></section>
+<p id="status" role="status">Loading operating metrics…</p>
+<section id="kpis" aria-label="Operating metrics"></section>
+<div class="panels"><section><div class="charthead"><h2>Weekly trend</h2><select id="measure" aria-label="Trend metric"><option value="volume">Orders</option><option value="margin" selected>Contribution / order</option><option value="ontime">On-time %</option></select></div><p class="note">Select a week to filter. Select it again to return to all weeks.</p><div id="trend"></div></section>
+<section><div class="charthead"><h2 id="breaktitle">City contribution</h2><button id="back" type="button" hidden>Back</button></div><p class="note">Ranked by contribution per order, lowest first. Select a location to explore it.</p><div id="detail"></div></section></div>
+<footer><a href="answers.csv" download>12 answers and SQL ↓</a><a href="economics.csv" download>Margin build-up ↓</a>
+<button id="export" disabled>Export selection ↓</button></footer>
+<p class="note">All times IST. A night begins at midnight and ends at 04:00. Repeat measures buyers with at least two deliveries within the current selection. Contribution includes enabled store-night costs.</p>
+</main><script src="app.js"></script></body></html>

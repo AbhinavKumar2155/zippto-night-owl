@@ -1,17 +1,18 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Night Owl | Delivery economics</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css"></head>
-<body><header><div class="wrap top"><span class="brand">Zippto<span class="division">Finance analytics</span></span>
-<nav><a href="analysis.html">Analysis &amp; SQL</a><a href="report.html">CFO memo</a></nav></div></header>
-<main class="wrap"><div class="mast"><div><p class="eyebrow">POST-LAUNCH REVIEW</p>
-<h1>Night Owl economics</h1></div><p class="period"><strong>28 Sep – 22 Nov 2026</strong><span>8 launch weeks · IST</span></p></div>
-<div class="controlhead"><div id="shifts" role="group" aria-label="Quick shift selection"></div><button id="reset" type="button">Clear all filters</button></div>
-<section class="filters" aria-label="Dashboard filters" id="filters"></section>
-<p id="status" role="status">Loading operating metrics…</p>
-<section id="kpis" aria-label="Operating metrics"></section>
-<div class="panels"><section><div class="charthead"><h2>Weekly trend</h2><select id="measure" aria-label="Trend metric"><option value="volume">Orders</option><option value="margin" selected>Contribution / order</option><option value="ontime">On-time %</option></select></div><p class="note">Select a week to filter. Select it again to return to all weeks.</p><div id="trend"></div></section>
-<section><div class="charthead"><h2 id="breaktitle">City contribution</h2><button id="back" type="button" hidden>Back</button></div><p class="note">Ranked by contribution per order, lowest first. Select a location to explore it.</p><div id="detail"></div></section></div>
-<footer><a href="answers.csv" download>12 answers and SQL ↓</a><a href="economics.csv" download>Margin build-up ↓</a>
-<button id="export" disabled>Export selection ↓</button></footer>
-<p class="note">All times IST. A night begins at midnight and ends at 04:00. Repeat measures buyers with at least two deliveries within the current selection. Contribution includes enabled store-night costs.</p>
-</main><script src="app.js"></script></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abhinav Kumar | Zippto Night Owl case study</title>
+<meta name="description" content="A product analytics case study on the economics of late-night grocery delivery. Explore the experiment, SQL, and interactive dashboard.">
+<link rel="stylesheet" href="case-study.css"></head>
+<body><header><div class="shell nav"><div><b>Abhinav Kumar</b><span>Data analytics portfolio</span></div><a href="#work">Project files</a></div></header>
+<main><section class="night"><div class="shell hero"><div><p class="kicker">ZIPPTO / NIGHT OWL CASE STUDY</p>
+<h1>What is a midnight order <em>worth?</em></h1>
+<p class="lede">Zippto waived the night delivery fee for half its users. Orders went up. Did the extra demand pay for the overnight shift?</p>
+<div class="actions"><a class="primary" href="dashboard.html">Explore the dashboard</a><a class="quiet" href="CFO-memo.pdf">Read the one-page memo</a></div></div>
+<figure class="receipt"><figcaption>ZIP P TO <span>SHIFT RECEIPT</span></figcaption><div class="ticketline">00:00 – 04:00 IST</div><p>Contribution per delivered order</p><strong>−₹21.52</strong><dl><div><dt>Day shift</dt><dd>+₹97.17</dd></div><div><dt>Night deliveries</dt><dd>29,343</dd></div><div><dt>Observation window</dt><dd>8 weeks</dd></div></dl><div class="tear">28 SEP — 22 NOV 2026</div></figure>
+</div></section>
+<section class="shell finding"><div><p class="kicker">THE PRICING DECISION</p><h2>End the blanket fee waiver.</h2></div><p>Free delivery lifted night orders per assigned user by <b>14.86%</b>. Even before store costs, it reduced contribution by <b>₹12.48 per assigned user</b>. The experiment supports changing the price. Closing stores would require a separate test.</p></section>
+<section class="shell work" id="work"><h2>Inside the analysis</h2><div class="rows">
+<a href="analysis.html"><b>Data quality &amp; SQL</b><span>Follow 340,249 raw events through timezone correction, refund matching and 12 executable answers.</span><i>Read analysis</i></a>
+<a href="experiment.csv"><b>Experiment readout</b><span>Inspect the control and treatment estimates, confidence intervals, and how the lift changed over eight weeks.</span><i>Get estimates</i></a>
+<a href="https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/zippto-night-owl.zip"><b>Reproducible project</b><span>Python pipeline, SQL, Streamlit app, browser tests, and a README with setup instructions.</span><i>Download ZIP</i></a>
+</div></section></main><footer class="shell">Abhinav Kumar · Product analytics case study <a href="https://www.figma.com/design/j3iW49aDBLImmChJWSAmTH">View Figma design</a></footer></body></html>

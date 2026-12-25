@@ -13,7 +13,7 @@ def page(title, body):
 <style>article{{max-width:960px;margin:auto;padding:24px}}article h1{{font-size:3rem}}article h2{{margin:2rem 0 .5rem}}
 pre{{white-space:pre-wrap;background:#edf1e9;padding:12px;font-size:.85rem}}.scroll{{overflow:auto}}
 @media print{{header,nav{{display:none}}article{{padding:0}}article h1{{font-size:25pt}}article h2{{margin:10pt 0 3pt}}}}</style>
-<header><div class="wrap top">ZIP PTO &nbsp; / &nbsp; Finance analytics<a href="index.html">Dashboard ↗</a></div></header>
+<header><div class="wrap top">Zippto &nbsp; / &nbsp; Finance analytics<a href="dashboard.html">Dashboard</a></div></header>
 <article>{body}</article></html>"""
 
 
@@ -54,7 +54,7 @@ Pilot consolidation by store cluster and track paid demand, service, refunds and
     for row in pd.read_csv(SITE/"answers.csv").itertuples():
         body += f"<h3>{row.id}. {escape(row.question)}</h3>"+pd.DataFrame(json.loads(row.result)).to_html(index=False,border=0)+f"<pre>{escape(row.sql)}</pre>"
     (SITE/"analysis.html").write_text(page("Analytical report",body),encoding="utf8")
-    template = (SITE/"index.html").read_text(encoding="utf8")
+    template = (SITE/"dashboard.html").read_text(encoding="utf8")
     script = "<script>window.localCube="+(SITE/"cube.json").read_text()+";</script>"
     (SITE/"offline.html").write_text(template.replace('<script src="app.js">',script+'<script src="app.js">'),encoding="utf8")
 
