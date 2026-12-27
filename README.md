@@ -161,17 +161,6 @@ Set `CHROME_PATH` if you want to use an existing Chrome executable instead of Pl
 - Store consolidation and long-term retention require separate testing and evidence.
 - Forecasting and sensitivity analysis should not be treated as a guarantee of future results.
 
-## Interview walkthrough
-
-> “I built this analysis to determine whether late-night grocery delivery could support itself economically. I normalized timestamps, linked refunds, reconciled source events, and calculated contribution after delivery, packaging, and store costs. I found that free night delivery increased order frequency but reduced variable contribution per assigned customer. I therefore recommended ending the blanket waiver and treating store consolidation as a separate decision.”
-
-Practise follow-ups:
-
-- Why convert timestamps before assigning an hour band?
-- Why include customers who were assigned but never placed an order?
-- How are refund, rider, packaging, and store costs calculated?
-- Why does a fee experiment not establish whether stores should close?
-
 ## Documentation
 
 - [Technical guide](TECHNICAL_GUIDE.md)
