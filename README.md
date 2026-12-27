@@ -2,13 +2,13 @@
 
 **An end-to-end analytics case study measuring whether late-night grocery delivery is economically sustainable.**
 
-[![Live dashboard](https://img.shields.io/badge/Live-Dashboard-111827?style=for-the-badge)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html)
-[![Case study](https://img.shields.io/badge/Explore-Case%20Study-2563eb?style=for-the-badge)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/)
+[![Live dashboard](https://img.shields.io/badge/Live-Dashboard-111827?style=for-the-badge)](https://zippto-night-owl-peach.vercel.app/dashboard.html)
+[![Case study](https://img.shields.io/badge/Explore-Case%20Study-2563eb?style=for-the-badge)](https://zippto-night-owl-peach.vercel.app/)
 [![CFO memo](https://img.shields.io/badge/Download-CFO%20Memo-059669?style=for-the-badge)](docs/CFO-memo.pdf)
 
-[Open the live dashboard](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html) | [Read the case study](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/) | [Read the technical guide](TECHNICAL_GUIDE.md)
+[Open the live dashboard](https://zippto-night-owl-peach.vercel.app/dashboard.html) | [Read the case study](https://zippto-night-owl-peach.vercel.app/) | [Read the technical guide](TECHNICAL_GUIDE.md)
 
-[![Night Owl dashboard preview](design/dashboard-preview.png)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html)
+[![Night Owl dashboard preview](design/dashboard-preview.png)](https://zippto-night-owl-peach.vercel.app/dashboard.html)
 
 ## Executive summary
 
@@ -35,7 +35,7 @@ The dashboard provides:
 
 To begin:
 
-1. Open the [live dashboard](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html).
+1. Open the [live dashboard](https://zippto-night-owl-peach.vercel.app/dashboard.html).
 2. Start with **Night** and select **Hyderabad**.
 3. Choose a week to focus the KPIs and location table.
 4. Switch to **Contribution / order** to inspect unit economics.
@@ -167,7 +167,7 @@ Set `CHROME_PATH` if you want to use an existing Chrome executable instead of Pl
 - [CFO memo](docs/CFO-memo.pdf)
 - [Verification report](verification.md)
 - [Project roadmap](docs/roadmap.md)
-- [Published analysis](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/analysis.html)
+- [Published analysis](https://zippto-night-owl-peach.vercel.app/analysis.html)
 
 ## Author
 

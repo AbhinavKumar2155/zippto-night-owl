@@ -2,7 +2,7 @@
 
 **The midnight shift lost ₹21.52 per delivered order.** Daytime orders earned ₹97.17. Free night delivery increased orders per assigned customer by 14.86% while reducing variable contribution by ₹12.48 per assigned customer. The CFO memo recommends ending the blanket waiver and testing a smaller service footprint.
 
-[Portfolio landing page](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/) · [Live dashboard](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html) · [Analytical report and SQL answer table](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/analysis.html) · [One-page CFO memo](docs/CFO-memo.pdf) · [Verification and traceability](verification.md)
+[Portfolio landing page](https://zippto-night-owl-peach.vercel.app/) · [Live dashboard](https://zippto-night-owl-peach.vercel.app/dashboard.html) · [Analytical report and SQL answer table](https://zippto-night-owl-peach.vercel.app/analysis.html) · [One-page CFO memo](docs/CFO-memo.pdf) · [Verification and traceability](verification.md)
 
 ## Explore
 
