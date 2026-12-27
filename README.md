@@ -1,32 +1,81 @@
-# Zippto Night Owl 🦉
+# Zippto Night Owl
 
-**Does delivering groceries after midnight pay for itself?** Across four cities, Zippto lost **₹21.52 per night order**. Daytime orders earned **₹97.17 each**.
+**An end-to-end analytics case study measuring whether late-night grocery delivery is economically sustainable.**
 
-[Open the dashboard](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html) · [View the case study](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/) · [Read the one-page CFO memo](docs/CFO-memo.pdf)
+[![Live dashboard](https://img.shields.io/badge/Live-Dashboard-111827?style=for-the-badge)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html)
+[![Case study](https://img.shields.io/badge/Explore-Case%20Study-2563eb?style=for-the-badge)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/)
+[![CFO memo](https://img.shields.io/badge/Download-CFO%20Memo-059669?style=for-the-badge)](docs/CFO-memo.pdf)
 
-## Try it in a minute
+[Open the live dashboard](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html) | [Read the case study](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/) | [Read the technical guide](TECHNICAL_GUIDE.md)
 
-[![Night Owl dashboard showing the loss per night order, weekly trend and city comparison](design/dashboard-preview.png)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html)
+[![Night Owl dashboard preview](design/dashboard-preview.png)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html)
 
-Open the dashboard above, or download the repository ZIP, extract it, and double-click **`docs/offline.html`**. Keep the other files in the same folder. The offline dashboard needs no installation.
+## Executive summary
 
-Start with **Night**, select **Hyderabad**, and click a week. Watch how contribution per order changes as you narrow the selection. Choose **Clear all filters** to start again.
+Zippto offered free delivery during overnight hours to test whether it could grow demand in a low-usage period. The analysis found that the waiver increased order frequency, but did not create enough contribution to cover the additional operating costs.
 
-## What the analysis found
+| Metric | Night | Day |
+|---|---:|---:|
+| Contribution per delivered order | **-₹21.52** | **₹97.17** |
+| Effect of free delivery on orders per assigned customer | **+14.86%** | - |
+| Variable contribution per assigned customer | **-₹12.48** | - |
+| Highest nightly loss by city | **Hyderabad: -₹52.14/order** | - |
 
-| Question | Finding |
-|---|---|
-| Where did nights lose the most per order? | Hyderabad, at ₹52.14 per order. |
-| Did free delivery increase demand? | Yes. Night orders per assigned user rose by 14.86%. |
-| Did the extra orders cover the waiver? | Variable contribution fell by ₹12.48 per assigned user, even before overnight store costs. |
+**Recommendation:** End the blanket delivery-fee waiver. The store-footprint decision should be tested separately because the experiment randomized the fee, not store operating hours.
 
-**Decision:** End the blanket fee waiver. Test store consolidation separately because the experiment randomized the fee, not the store hours.
+## Dashboard
 
-## Run the Python app
+The dashboard provides:
 
-Use **Python 3.12**. Open a terminal in the extracted folder containing `streamlit_app.py`. The app comes with the data summaries it needs.
+- Filter by city, store, week, hour band, and experiment group
+- Compare night and daytime contribution, volume, GMV, and on-time performance
+- Review weekly trends and city or store contribution rankings
+- Export the underlying records for the current selection
+- Use a precomputed, privacy-conscious cube that contains no customer-level identifiers
 
-**Windows (PowerShell)**
+To begin:
+
+1. Open the [live dashboard](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html).
+2. Start with **Night** and select **Hyderabad**.
+3. Choose a week to focus the KPIs and location table.
+4. Switch to **Contribution / order** to inspect unit economics.
+5. Use **Clear all filters** to return to the full view.
+
+## Run locally
+
+### Option 1: Open the offline dashboard
+
+No installation or internet connection is required after download.
+
+1. Download or clone this repository.
+2. Keep the files inside `docs/` together.
+3. Open `docs/offline.html` in a modern browser.
+
+### Option 2: Run the Streamlit app
+
+**Prerequisite:** Python 3.12
+
+```bash
+git clone https://github.com/AbhinavKumar2155/zippto-night-owl.git
+cd zippto-night-owl
+python3.12 -m venv .venv
+```
+
+Activate the environment:
+
+- macOS/Linux: `source .venv/bin/activate`
+- Windows PowerShell: `.\.venv\Scripts\Activate.ps1`
+
+Install dependencies and start the app:
+
+```bash
+python -m pip install -r requirements.txt
+python -m streamlit run streamlit_app.py
+```
+
+Open the local URL printed by Streamlit. Press `Ctrl+C` to stop it.
+
+On Windows, the setup can also be run without activation:
 
 ```powershell
 py -3.12 -m venv .venv
@@ -34,30 +83,105 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run streamlit_app.py
 ```
 
-<details><summary>macOS or Linux commands</summary>
+## Project structure
 
-```sh
-python3.12 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-.venv/bin/python -m streamlit run streamlit_app.py
+```text
+zippto-night-owl/
+├── analysis/            Data cleaning, SQL answers, and experiment analysis
+├── design/              Dashboard preview and design exports
+├── docs/                Dashboard, case-study pages, reports, and offline build
+├── tests/               Data, source, Streamlit, and browser verification
+├── streamlit_app.py     Optional interactive Streamlit frontend
+├── TECHNICAL_GUIDE.md   Rebuild and deployment documentation
+├── verification.md      Verification results and traceability
+└── requirements.txt     Python dependencies
 ```
 
-</details>
+## Methodology
 
-Open the local URL printed in the terminal. Press **Ctrl+C** to stop the app.
+- Converted UTC timestamps to Indian Standard Time before defining the 00:00–04:00 night window.
+- Linked refund records ending in `-R` to their original delivered orders.
+- Calculated net GMV, revenue, rider and packaging costs, and overnight store costs.
+- Included all enabled store-nights, including nights with zero orders, in store-cost calculations.
+- Treated each randomized customer as the independent unit of analysis.
+- Included assigned customers with zero orders when estimating frequency, conversion, and contribution per user.
+- Used 340,249 source events and 42,000 randomized customers from the supplied challenge archive.
 
-## Explain it in an interview
+The data scope, SQL definitions, assumptions, and cost bridge are documented in the [technical guide](TECHNICAL_GUIDE.md) and [verification report](verification.md).
 
-> “I wanted to know whether late-night orders earned enough to keep stores open. I cleaned the orders, converted timestamps to Indian time, and matched refunds to their original orders. Then I compared what each shift earned after delivery, packaging and overnight store costs. Free delivery brought in more orders, but it reduced earnings per assigned customer. That’s why I recommended ending the blanket waiver.”
+## Key findings
 
-<details><summary>Three follow-up questions to practise</summary>
+- Night orders lost **₹21.52 per delivered order** across four cities.
+- Hyderabad had the lowest night contribution at **-₹52.14 per order**.
+- Free delivery increased night orders per assigned customer by **14.86%**.
+- The additional orders did not offset the waiver: variable contribution fell by **₹12.48 per assigned customer** before overnight store costs.
 
-- **Why convert time first?** An order stamped 19:00 UTC was placed at 00:30 the next day in India. Using the raw hour would put it in the wrong shift.
-- **How did you count store costs?** Each night-enabled store costs ₹2,300 per night, even with zero orders. I included every enabled store and every launch night before calculating the average.
-- **Why include people who never ordered?** The fee waiver was assigned to customers. Counting everyone in each assigned group includes its effect on whether someone ordered at all.
+The full 12-question answer set is available in [docs/answers.csv](docs/answers.csv), with SQL in [analysis/answers.sql](analysis/answers.sql).
 
-</details>
+## Rebuild the analysis
 
-## Explore the work
+The checked-in dashboard is ready to use and does not require raw data. To rebuild it from the challenge archive:
 
-[12 answers with SQL](docs/answers.csv) · [SQL queries](analysis/answers.sql) · [Cleaning and cost calculations](analysis/build.py) · [Test results](verification.md) · [Rebuild from raw data](TECHNICAL_GUIDE.md)
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+
+python analysis/build.py data --db analysis.sqlite
+python analysis/publish.py
+python tests/verify.py analysis.sqlite data
+python tests/source_check.py data
+python tests/streamlit_check.py
+python -m streamlit run streamlit_app.py
+```
+
+Place the extracted archive in a directory named `data/` beside `streamlit_app.py` before rebuilding.
+
+For browser-regression testing and PDF regeneration:
+
+```bash
+npm install --no-save playwright
+npx playwright install chromium
+node tests/browser.cjs
+```
+
+Set `CHROME_PATH` if you want to use an existing Chrome executable instead of Playwright's Chromium build.
+
+## Technology
+
+- Python and pandas for cleaning and analysis
+- SQLite and SQL for metric calculations and verification
+- Streamlit for the interactive Python dashboard
+- HTML, CSS, and JavaScript for the published and offline dashboards
+- CSV and JSON for lightweight, auditable published data
+
+## Limitations
+
+- The experiment tested the delivery-fee waiver, not a complete store-hours intervention.
+- Store consolidation and long-term retention require separate testing and evidence.
+- Forecasting and sensitivity analysis should not be treated as a guarantee of future results.
+
+## Interview walkthrough
+
+> “I built this analysis to determine whether late-night grocery delivery could support itself economically. I normalized timestamps, linked refunds, reconciled source events, and calculated contribution after delivery, packaging, and store costs. I found that free night delivery increased order frequency but reduced variable contribution per assigned customer. I therefore recommended ending the blanket waiver and treating store consolidation as a separate decision.”
+
+Practise follow-ups:
+
+- Why convert timestamps before assigning an hour band?
+- Why include customers who were assigned but never placed an order?
+- How are refund, rider, packaging, and store costs calculated?
+- Why does a fee experiment not establish whether stores should close?
+
+## Documentation
+
+- [Technical guide](TECHNICAL_GUIDE.md)
+- [CFO memo](docs/CFO-memo.pdf)
+- [Verification report](verification.md)
+- [Project roadmap](docs/roadmap.md)
+- [Published analysis](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/analysis.html)
+
+## Author
+
+**Abhinav Kumar**
+
+- GitHub: [@AbhinavKumar2155](https://github.com/AbhinavKumar2155)
