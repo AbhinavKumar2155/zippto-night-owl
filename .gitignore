@@ -2,6 +2,7 @@ __pycache__/
 *.py[cod]
 *.sqlite*
 .venv/
+.vercel/
 data/
 node_modules/
 .env
