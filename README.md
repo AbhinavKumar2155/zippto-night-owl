@@ -6,6 +6,8 @@
 
 ## Try it in a minute
 
+[![Night Owl dashboard showing the loss per night order, weekly trend and city comparison](design/dashboard-preview.png)](https://zippto-night-owl-economics.abhinavkrish-6786.chatgpt.site/dashboard.html)
+
 Open the dashboard above, or download the repository ZIP, extract it, and double-click **`docs/offline.html`**. Keep the other files in the same folder. The offline dashboard needs no installation.
 
 Start with **Night**, select **Hyderabad**, and click a week. Watch how contribution per order changes as you narrow the selection. Choose **Clear all filters** to start again.
